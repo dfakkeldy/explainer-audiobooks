@@ -96,9 +96,12 @@ starts without another approval pause.
    listener should remember, support drift and re-entry, use practical
    situation-choice-consequence examples, and add spoken `Key points`
    checkpoints at natural learning boundaries.
-5. **Revise** — however the book needs. Before packaging, check every factual
-   claim against the research and read the manuscript as a newcomer would hear
-   it; a blind reader in listening order helps. The frontier author owns every
+5. **Revise and fact-check** — revise however the book needs. Before packaging,
+   an independent fresh-context verifier checks every claim, count, identifier,
+   legal ground, and real story directly against its primary source (not just
+   `source/research.md`) for drift and narrative conflation, writing
+   `source/fact-check.md` and passing `fact_check_gate.py check`; also read the
+   manuscript as a newcomer would hear it. The frontier author owns every
    substantive repair.
 6. **Produce** — render exactly three coordinated portrait/square cover pairs,
    select the strongest complete pair, build the EPUB and combined Markdown,

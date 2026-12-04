@@ -8,7 +8,8 @@ REFS = REPO / "skill" / "references"
 
 SURVIVING = (
     "narration-style.md", "voice-design.md", "cover-art.md",
-    "curriculum-patterns.md", "frontier-manuscript-pipeline.md", "road-book-mode.md", "learning-design.md",
+    "curriculum-patterns.md", "frontier-manuscript-pipeline.md", "road-book-mode.md",
+    "learning-design.md", "fact-checking.md",
 )
 
 RETIRED_VOCABULARY = (

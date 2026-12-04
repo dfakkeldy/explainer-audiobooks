@@ -48,6 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "skills/echo-narrat
 from epub_pronunciation import apply_dictionary
 
 from cover_receipts import load_selection, sha256_file, verify_package
+from fact_check_gate import verify_fact_check
 from fiction_production_qc import verify_fiction_receipt
 
 IMG_RE = re.compile(r'^!\[(?P<alt>[^\]]*)\]\((?P<src>[^)\s]+)(?:\s+"(?P<cap>[^"]*)")?\)$')
@@ -98,7 +99,9 @@ def parse_chapter(path):
 
 def build(chapters_dir, out_dir, title, author, subtitle, slug, lang="en", cover=None,
           contributor="", cover_selection=None, m4b_cover=None,
-          fiction_receipt=None, non_narrated_appendix=None):
+          fiction_receipt=None, non_narrated_appendix=None, fact_check=None):
+    if fact_check is not None:
+        verify_fact_check(Path(chapters_dir), Path(fact_check))
     if fiction_receipt is not None:
         verify_fiction_receipt(Path(chapters_dir), Path(fiction_receipt))
     selection_path = Path(cover_selection) if cover_selection else None
@@ -436,10 +439,15 @@ def main():
         default=None,
         help="Passed private first-listen fiction receipt matching the canonical chapters",
     )
+    ap.add_argument(
+        "--fact-check",
+        default=None,
+        help="Passed primary-source fact-check ledger (source/fact-check.md) matching the chapters",
+    )
     a = ap.parse_args()
     build(a.chapters_dir, a.out_dir, a.title, a.author, a.subtitle, a.slug, a.lang, a.cover,
           a.contributor, a.cover_selection, a.m4b_cover,
-          a.fiction_receipt, a.non_narrated_appendix)
+          a.fiction_receipt, a.non_narrated_appendix, a.fact_check)
 
 
 if __name__ == "__main__":
