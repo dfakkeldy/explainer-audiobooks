@@ -85,11 +85,16 @@ How the manuscript is revised is the author's call. Earlier editions ran a fixed
 sequence of craft passes, an AI-tell style gate, and a humanizer pass; current
 models write well enough that those became overhead, and they were retired.
 
-Two things still hold before packaging. Every factual claim is checked against
-the research, because a driving listener cannot check it. And the manuscript is
-read as a newcomer hearing it once; a fresh reader working in listening order,
-without the outline, is a good way to find where a listener would get lost. The
-frontier author resolves accepted findings.
+Two things still hold before packaging. First, an independent fresh-context
+fact-checker verifies every factual claim, count, identifier, legal or
+statutory ground, and real story directly against its primary source (not just
+`source/research.md`), hunting for count/scope drift and narrative conflation
+and recording the ledger in `source/fact-check.md`; `fact_check_gate.py check`
+blocks packaging until the frontier author repairs every flagged item and the
+verifier re-checks it. Second, the manuscript is read as a newcomer hearing it
+once; a fresh reader working in listening order, without the outline, is a good
+way to find where a listener would get lost. The frontier author resolves
+accepted findings.
 
 ## Assembly and delivery
 

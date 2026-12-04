@@ -15,6 +15,7 @@ author's call.
 |---|---|---|
 | Frontier author | Learning architecture, outline, explanatory depth, examples, canonical chapters, substantive repairs | Delegate chapters to independent prose writers or accept unsupported facts |
 | Research worker | Source extraction, citations, fact packs, terminology, conflicts | Decide the learning arc or invent facts |
+| Fact-checker worker | Fresh-context verification of manuscript claims, counts, identifiers, and narrative arcs directly against primary sources (`source/fact-check.md`) | Rewrite chapter prose or accept `research.md` shorthand without checking primary sources |
 | Editorial reviewer | Citation-first findings about repetition, leaps, shallow mechanisms, jargon, and missing examples | Rewrite a chapter in a competing voice |
 | Production worker | Markdown checks, EPUB/M4B assembly, metadata, covers, file validation | Change manuscript meaning |
 
@@ -34,11 +35,16 @@ a precise repair request.
    prose to independent voices.
 4. **Keep a short continuity note** of terms defined, examples used, callbacks,
    and open promises.
-5. **Review and revise.** Workers may check sources, sweep for narration
-   hazards, and do a blind listening-order read, quoting exact locations. The
-   frontier author decides each substantive repair.
-6. **Package downstream.** Build EPUB, M4B, covers, and manifests from the
-   reviewed Markdown without rewriting prose.
+5. **Review, fact-check, and revise.** Run an independent fresh-context
+   fact-checker against primary sources (`references/fact-checking.md`) to
+   audit counts, identifiers, legal or statutory grounds, and narrative arcs
+   for drift or conflation, writing `$BOOK_ROOT/source/fact-check.md`. Workers
+   may also sweep for narration hazards and do a blind listening-order read,
+   quoting exact locations. The frontier author writes every substantive repair,
+   and the fact-checker re-verifies every modified passage before packaging.
+6. **Package downstream.** Pass `skill/scripts/fact_check_gate.py check` (and
+   `--fact-check` to `build_book.py`), then build EPUB, M4B, covers, and
+   manifests from the reviewed Markdown without rewriting prose.
 
 ## Citation-first report format
 
@@ -60,6 +66,8 @@ decides whether an issue is real and writes all non-mechanical changes.
 ## Before packaging
 
 - One frontier author owns every substantive Markdown passage.
-- Every manuscript claim traces to a verified source.
+- Every factual claim, count, identifier, and real story is verified directly
+  against its primary source in `$BOOK_ROOT/source/fact-check.md`, with zero
+  flagged items and `fact_check_gate.py check` clean.
 - The delivered formats derive from reviewed Markdown with no downstream prose
   rewriting.

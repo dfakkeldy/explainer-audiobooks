@@ -54,7 +54,7 @@ case, and distinct teaching beats. For each section, record:
 
 ## Source Plan
 
-- Authoritative sources and locators:
+- Authoritative primary sources and exact locators (concrete enough for production's pre-packaging primary-source fact-check in `skill/references/fact-checking.md`):
 - Contradictions or uncertainty:
 - Real files, tools, commands, records, people, and places to name:
 - Story ledger entries with actor, place, date, source, concept, and reversal:

@@ -276,6 +276,14 @@ def main() -> int:
         require((ROOT / path).is_file(), f"missing semantic voice-cast support path: {path}")
     validate_python_helper("skill/scripts/semantic_voice_cast.py")
 
+    fact_check_support = (
+        "skill/references/fact-checking.md",
+        "skill/scripts/fact_check_gate.py",
+    )
+    for path in fact_check_support:
+        require((ROOT / path).is_file(), f"missing fact-check support path: {path}")
+    validate_python_helper("skill/scripts/fact_check_gate.py")
+
     paired_contract = (
         "exactly three", "1600×2560", "cover.png", "2400×2400", "m4b-cover.png",
     )
@@ -366,6 +374,10 @@ def main() -> int:
         "--contributor",
         "complete-delivery.md",
         "epub-pronunciation.md",
+        "references/fact-checking.md",
+        "fact-check.md",
+        "fact_check_gate.py",
+        "--fact-check",
         ".alignment.json",
         "verify-sidecar",
         "m4b-cover.png",
