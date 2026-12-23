@@ -70,7 +70,7 @@ not completed integration.
       `resolve-voice-plan` success before narration:
 
       ```bash
-      /usr/local/bin/python3 skills/fiction-audiobook/scripts/fiction_voice_preferences.py \
+      python3 skills/fiction-audiobook/scripts/fiction_voice_preferences.py \
         validate-cast --cast "$VOICE_CAST" --voice-plan "$VOICE_PLAN" \
         --preferences "$PREFERENCES" --format argv0
       ```
@@ -87,7 +87,7 @@ not completed integration.
       use only after schema-4 success:
 
       ```bash
-      /usr/local/bin/python3 skills/fiction-audiobook/scripts/fiction_voice_preferences.py record-use \
+      python3 skills/fiction-audiobook/scripts/fiction_voice_preferences.py record-use \
         --cast "$VOICE_CAST" --epub "$EPUB" --m4b "$AUDIOBOOK" --sidecar "$SIDECAR" \
         --success-receipt "$SUCCESS_RECEIPT" --at "$COMPLETED_AT" --preferences "$PREFERENCES"
       ```
@@ -104,7 +104,7 @@ not completed integration.
    10. Stage only the existing root allowlist after that evidence is complete:
 
       ```bash
-      /usr/local/bin/python3 skills/fiction-audiobook/scripts/stage_echo_delivery.py \
+      python3 skills/fiction-audiobook/scripts/stage_echo_delivery.py \
         --slug "$SLUG" --edition-id "$EDITION_ID" --m4b "$AUDIOBOOK" \
         --epub "$EPUB" --alignment "$SIDECAR" --cover "$PAIR/cover.png" \
         --production "$RUN_ROOT/_production" --destination "$ICLOUD_TITLE" --apply
@@ -131,7 +131,7 @@ not completed integration.
     ```bash
     PREFERENCES="${HOME:?}/Library/Application Support/Explainer Audiobooks/fiction-voice-preferences.json"
     FEEDBACK_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ); FEEDBACK_REASON=${FEEDBACK_REASON-}
-    /usr/local/bin/python3 skills/fiction-audiobook/scripts/fiction_voice_preferences.py set-verdict \
+    python3 skills/fiction-audiobook/scripts/fiction_voice_preferences.py set-verdict \
       --voice "$FEEDBACK_VOICE" --verdict "$VERDICT" --at "$FEEDBACK_AT" \
       --reason "$FEEDBACK_REASON" --preferences "$PREFERENCES"
     ```

@@ -22,7 +22,7 @@ renderer and must be recaptured after the map interface freezes.
 Render with the repository's Pillow-capable Python:
 
 ```bash
-/usr/local/bin/python3 \
+python3 \
   docs/nova-scotia-tax-sale-book/figures/render_slideshow_figures.py
 ```
 

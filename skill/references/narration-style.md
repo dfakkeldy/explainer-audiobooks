@@ -353,6 +353,6 @@ non-mechanical fix.
 `skill/scripts/build_book.py` writes a valid EPUB 3 with both a nav document and an
 NCX table of contents. The one fragile rule: the `mimetype` entry must be the
 first thing in the zip and stored uncompressed. Verify after building:
-`/usr/local/bin/python3 -c "import zipfile;z=zipfile.ZipFile('OUT.epub');i=z.infolist()[0];print(i.filename, i.compress_type)"`
+`python3 -c "import zipfile;z=zipfile.ZipFile('OUT.epub');i=z.infolist()[0];print(i.filename, i.compress_type)"`
 should report `mimetype 0`. Including both TOC formats is deliberate — it makes
 the book import cleanly into the widest range of readers and audiobook apps.

@@ -30,8 +30,7 @@ build, a preview clip, or an EPUB alone is not a finished book.
 
 ## Interpreter
 
-Run every script with `/usr/local/bin/python3`. The default `python3` lacks
-Pillow and cannot import `build_book.py`.
+Run every script with `python3`. The cover scripts need Pillow installed for it.
 
 ## Intake
 

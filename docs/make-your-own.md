@@ -27,7 +27,7 @@ ln -s "$(pwd)/skills/classic-literature-adaptation" ~/.claude/skills/classic-lit
 ```
 
 The current repository workflow runs its scripts with
-`/usr/local/bin/python3`, which must have Pillow installed. Cover production is
+`python3`, which must have Pillow installed. Cover production is
 mandatory: every new book uses coordinated portrait and square art. The paired
 renderer requires ImageMagick for normalized PNG output and artwork comparison;
 it can also use `rsvg-convert` from librsvg for SVG rasterization. A missing

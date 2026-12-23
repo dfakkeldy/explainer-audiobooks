@@ -223,7 +223,7 @@ load_semantic_voice_arguments() {
   argv0=$(mktemp "${TMPDIR:-/tmp}/echo-semantic-voice-arguments.XXXXXX") || return $?
   trap 'rm -f -- "$argv0"' RETURN
 
-  if /usr/local/bin/python3 \
+  if python3 \
     "$EXPLAINER_ROOT/skill/scripts/semantic_voice_cast.py" \
     validate-cast --cast "$SEMANTIC_CAST" --inventory "$INVENTORY" \
     --voice-plan "$VOICE_PLAN" --epub "$EPUB" --format argv0 >"$argv0"; then

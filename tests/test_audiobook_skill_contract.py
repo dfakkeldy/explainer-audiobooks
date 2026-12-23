@@ -80,7 +80,7 @@ class AudiobookSkillContractTests(unittest.TestCase):
         self.assertIn("af_heart", self.text)
 
     def test_pillow_interpreter_is_documented(self) -> None:
-        self.assertIn("/usr/local/bin/python3", self.text)
+        self.assertIn("Run every script with `python3`", self.text)
 
     def test_delivery_layout_is_specified(self) -> None:
         for needle in ("source/", "previous/", "feedback.md", "brief.md"):

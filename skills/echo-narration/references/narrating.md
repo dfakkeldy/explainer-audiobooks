@@ -322,7 +322,7 @@ assigns every block intentionally. Local validation checks the cast and
 preferences; it does not infer dialogue or decide which blocks exist:
 
 ```bash
-/usr/local/bin/python3 \
+python3 \
   skills/fiction-audiobook/scripts/fiction_voice_preferences.py \
   validate-cast --cast "$VOICE_CAST" --voice-plan "$VOICE_PLAN" \
   --preferences "$PREFERENCES" --format argv0
@@ -347,7 +347,7 @@ load_fiction_voice_arguments() {
   argv0=$(mktemp "${TMPDIR:-/tmp}/echo-fiction-voice-arguments.XXXXXX") || return $?
   trap 'rm -f -- "$argv0"' RETURN
 
-  if /usr/local/bin/python3 \
+  if python3 \
     skills/fiction-audiobook/scripts/fiction_voice_preferences.py \
     validate-cast --cast "$VOICE_CAST" --voice-plan "$VOICE_PLAN" \
     --preferences "$PREFERENCES" --format argv0 >"$argv0"; then
@@ -465,7 +465,7 @@ Only then rerun the wrapper with `--resume`; it must select the original
 
 ```bash
 ATTEMPT_RECEIPT="$RUN_ROOT/research/echo-render-current-attempt.json"
-RUN_ID=$(/usr/local/bin/python3 -c \
+RUN_ID=$(python3 -c \
   'import json,sys; print(json.load(open(sys.argv[1]))["runID"])' \
   "$ATTEMPT_RECEIPT")
 RESUME_STATE="$RUN_ROOT/research/echo-resume-state-$RUN_ID.json"
@@ -508,7 +508,7 @@ because the option counts uncaptured chapters in the current process:
 ```bash
 set +e
 ATTEMPT_RECEIPT="$RUN_ROOT/research/echo-render-current-attempt.json"
-RUN_ID=$(/usr/local/bin/python3 -c \
+RUN_ID=$(python3 -c \
   'import json,sys; print(json.load(open(sys.argv[1]))["runID"])' \
   "$ATTEMPT_RECEIPT")
 RESUME_STATE="$RUN_ROOT/research/echo-resume-state-$RUN_ID.json"
@@ -597,7 +597,7 @@ plan evidence that does not bind the input receipt.
 ATTEMPT_RECEIPT="$RUN_ROOT/research/echo-render-current-attempt.json"
 CURRENT_SELECTOR="$RUN_ROOT/research/echo-render-current-accepted.json"
 selector_value() {
-  /usr/local/bin/python3 - "$CURRENT_SELECTOR" "$1" <<'PY'
+  python3 - "$CURRENT_SELECTOR" "$1" <<'PY'
 import json
 import sys
 
@@ -621,7 +621,7 @@ STATE_RECEIPT="$RUN_ROOT/research/$STATE_RECEIPT_NAME"
 
 BLOCK_EVIDENCE=$(mktemp /tmp/echo-block-delivery.XXXXXX)
 trap 'rm -f -- "$BLOCK_EVIDENCE"' EXIT
-/usr/local/bin/python3 "$STATE_HELPER" \
+python3 "$STATE_HELPER" \
   block-delivery-evidence \
   --attempt "$ATTEMPT_RECEIPT" \
   --selector "$CURRENT_SELECTOR" \
@@ -653,7 +653,7 @@ SIDECAR="$ARTIFACT_ROOT/$SLUG.alignment.json"
 AUDIT="$ARTIFACT_ROOT/$SLUG.pronunciation-audit.json"
 REEL="$RUN_ROOT/research/$REEL_RELATIVE_PATH"
 
-/usr/local/bin/python3 "$STATE_HELPER" \
+python3 "$STATE_HELPER" \
   verify-delivery \
   --attempt "$ATTEMPT_RECEIPT" \
   --selector "$CURRENT_SELECTOR" \
@@ -676,14 +676,14 @@ export ECHO_RESOURCE_DIR
   --audio "$AUDIOBOOK" \
   --sidecar "$SIDECAR"
 
-/usr/local/bin/python3 "$EXPLAINER_ROOT/skills/echo-narration/scripts/validate_pronunciation_audit.py" \
+python3 "$EXPLAINER_ROOT/skills/echo-narration/scripts/validate_pronunciation_audit.py" \
   "$AUDIT" \
   --audiobook "$AUDIOBOOK" \
   --reel "$REEL" \
   --voice-plan-sha256 "$VOICE_PLAN_SHA256" \
   --block-count "$VOICE_PLAN_BLOCK_COUNT"
 GATE_ACCEPT="$RUN_ROOT/research/pronunciation-gate-accepted.json"
-gate_command=(/usr/local/bin/python3 \
+gate_command=(python3 \
   "$EXPLAINER_ROOT/skills/echo-narration/scripts/pronunciation_audit_gate.py" "$AUDIT")
 [[ ! -e "$GATE_ACCEPT" && ! -L "$GATE_ACCEPT" ]] || gate_command+=(--accept "$GATE_ACCEPT")
 "${gate_command[@]}"
@@ -706,7 +706,7 @@ the render as done:
 ATTEMPT_RECEIPT="$RUN_ROOT/research/echo-render-current-attempt.json"
 CURRENT_SELECTOR="$RUN_ROOT/research/echo-render-current-accepted.json"
 selector_value() {
-  /usr/local/bin/python3 - "$CURRENT_SELECTOR" "$1" <<'PY'
+  python3 - "$CURRENT_SELECTOR" "$1" <<'PY'
 import json
 import sys
 
@@ -724,7 +724,7 @@ INPUT_RECEIPT_NAME=$(selector_value inputReceiptFileName)
 SUCCESS_RECEIPT_NAME=$(selector_value successReceiptFileName)
 STATE_RECEIPT_NAME="echo-resume-state-$RUN_ID.json"
 STATE_HELPER="$EXPLAINER_ROOT/skills/echo-narration/scripts/echo_pronunciation_state.py"
-/usr/local/bin/python3 "$STATE_HELPER" validate-run-id "$RUN_ID"
+python3 "$STATE_HELPER" validate-run-id "$RUN_ID"
 [[ "$ATTEMPT_ID" =~ ^[0-9a-f]{64}$ ]]
 [[ "$ARTIFACT_RELATIVE_PATH" == "echo-renders/$RUN_ID/$ATTEMPT_ID" ]]
 [[ "$INPUT_RECEIPT_NAME" == "echo-render-inputs-$RUN_ID.env" ]]
@@ -740,7 +740,7 @@ SIDECAR="$ARTIFACT_ROOT/$SLUG.alignment.json"
 AUDIT="$ARTIFACT_ROOT/$SLUG.pronunciation-audit.json"
 REEL="$ARTIFACT_ROOT/$SLUG.pronunciation-reel.m4b"
 
-/usr/local/bin/python3 "$STATE_HELPER" \
+python3 "$STATE_HELPER" \
   verify-delivery \
   --attempt "$ATTEMPT_RECEIPT" \
   --selector "$CURRENT_SELECTOR" \
@@ -762,17 +762,17 @@ export ECHO_RESOURCE_DIR
 ffprobe -v error -show_entries format=duration \
   -of default=noprint_wrappers=1:nokey=1 "$AUDIOBOOK"
 
-/usr/local/bin/python3 -m json.tool "$SIDECAR" >/dev/null
+python3 -m json.tool "$SIDECAR" >/dev/null
 
 "$CLI" verify-sidecar \
   --epub "$DIST/$SLUG.epub" \
   --audio "$AUDIOBOOK" \
   --sidecar "$SIDECAR"
 
-/usr/local/bin/python3 "$EXPLAINER_ROOT/skills/echo-narration/scripts/validate_pronunciation_audit.py" \
+python3 "$EXPLAINER_ROOT/skills/echo-narration/scripts/validate_pronunciation_audit.py" \
   "$AUDIT"
 GATE_ACCEPT="$RUN_ROOT/research/pronunciation-gate-accepted.json"
-gate_command=(/usr/local/bin/python3 \
+gate_command=(python3 \
   "$EXPLAINER_ROOT/skills/echo-narration/scripts/pronunciation_audit_gate.py" "$AUDIT")
 [[ ! -e "$GATE_ACCEPT" && ! -L "$GATE_ACCEPT" ]] || gate_command+=(--accept "$GATE_ACCEPT")
 "${gate_command[@]}"

@@ -1180,7 +1180,7 @@ class FictionAudiobookIntegrationTests(unittest.TestCase):
 
         evidence = subprocess.run(
             [
-                "/usr/local/bin/python3",
+                "python3",
                 str(RUNTIME_STATE_HELPER),
                 "block-delivery-evidence",
                 "--attempt",
@@ -1213,7 +1213,7 @@ class FictionAudiobookIntegrationTests(unittest.TestCase):
 
         delivered = subprocess.run(
             [
-                "/usr/local/bin/python3",
+                "python3",
                 str(RUNTIME_STATE_HELPER),
                 "verify-delivery",
                 "--attempt",
@@ -1244,7 +1244,7 @@ class FictionAudiobookIntegrationTests(unittest.TestCase):
         self.assertEqual(0, delivered.returncode, delivered.stderr)
         audited = subprocess.run(
             [
-                "/usr/local/bin/python3",
+                "python3",
                 str(RUNTIME_AUDIT_VALIDATOR),
                 str(first_audit),
                 "--audiobook",

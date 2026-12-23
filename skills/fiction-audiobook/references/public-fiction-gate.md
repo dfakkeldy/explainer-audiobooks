@@ -119,7 +119,7 @@ accepts exactly that layer and nothing else beyond the builder's output. Then
 run:
 
 ```bash
-/usr/local/bin/python3 skill/scripts/verify_public_first_listen.py "$PUBLIC_STAGE" \
+python3 skill/scripts/verify_public_first_listen.py "$PUBLIC_STAGE" \
   --release-m4b "$AUDIOBOOK" \
   --voice-cast "$VOICE_CAST" \
   --fiction-receipt "$RUN_ROOT/research/fiction-production-receipt.json" \

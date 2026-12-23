@@ -84,7 +84,7 @@ report the access blocker honestly.
 1. **Scaffold the ledger** from the canonical chapters:
 
 ```bash
-/usr/local/bin/python3 "$EXPLAINER_ROOT/skill/scripts/fact_check_gate.py" init \
+python3 "$EXPLAINER_ROOT/skill/scripts/fact_check_gate.py" init \
   --chapters-dir "$BOOK_ROOT/source/chapters" \
   --out "$BOOK_ROOT/source/fact-check.md"
 ```
@@ -123,7 +123,7 @@ report the access blocker honestly.
 4. **Run the mechanical gate before packaging:**
 
 ```bash
-/usr/local/bin/python3 "$EXPLAINER_ROOT/skill/scripts/fact_check_gate.py" check \
+python3 "$EXPLAINER_ROOT/skill/scripts/fact_check_gate.py" check \
   --chapters-dir "$BOOK_ROOT/source/chapters" \
   --ledger "$BOOK_ROOT/source/fact-check.md"
 ```

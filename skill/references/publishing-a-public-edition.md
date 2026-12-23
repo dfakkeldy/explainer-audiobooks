@@ -33,7 +33,7 @@ choice or `requested-mix` for a requested mix. Set
 the user explicitly authorizes publication of this named edition.
 
 ```bash
-/usr/local/bin/python3 skill/scripts/cover_receipts.py select-pair \
+python3 skill/scripts/cover_receipts.py select-pair \
   --portrait-render-receipt "$PAIR/cover-render.json" \
   --square-render-receipt "$PAIR/m4b-cover-render.json" \
   --out "$PAIR/cover-selection.json" \
@@ -44,7 +44,7 @@ the user explicitly authorizes publication of this named edition.
   --privacy-classification "$CLASSIFICATION" \
   --permission-to-publish
 
-/usr/local/bin/python3 skill/scripts/build_book.py \
+python3 skill/scripts/build_book.py \
   --chapters-dir "$RUN_ROOT/chapters" \
   --out-dir "$DIST" \
   --title "$TITLE" \
@@ -85,7 +85,7 @@ never point `AUDIOBOOK` at an arbitrary or historical file.
 Only after that verification succeeds, verify the paired package:
 
 ```bash
-/usr/local/bin/python3 skill/scripts/cover_receipts.py verify \
+python3 skill/scripts/cover_receipts.py verify \
   --selection "$PAIR/cover-selection.json" \
   --cover "$PAIR/cover.png" \
   --m4b-cover "$PAIR/m4b-cover.png" \
@@ -100,7 +100,7 @@ Dry-run first and read the reported `new`, `reuse`, `supersede`, or conflict
 classification:
 
 ```bash
-/usr/local/bin/python3 skill/scripts/sync_selected_cover.py \
+python3 skill/scripts/sync_selected_cover.py \
   --selection "$PAIR/cover-selection.json" \
   --cover "$PAIR/cover.png" \
   --epub "$DIST/$SLUG.epub" \
@@ -114,7 +114,7 @@ classification:
 When that classification is expected, repeat the same command with `--apply`:
 
 ```bash
-/usr/local/bin/python3 skill/scripts/sync_selected_cover.py \
+python3 skill/scripts/sync_selected_cover.py \
   --selection "$PAIR/cover-selection.json" \
   --cover "$PAIR/cover.png" \
   --epub "$DIST/$SLUG.epub" \

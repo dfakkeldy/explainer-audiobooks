@@ -250,10 +250,10 @@ the wrapper's partial mode (`--max-chapters 1`, then `--resume ...
 captures:
 
 ```bash
-RUN_ID=$(/usr/local/bin/python3 -c \
+RUN_ID=$(python3 -c \
   'import json,sys; print(json.load(open(sys.argv[1]))["runID"])' \
   "$RUN_ROOT/research/echo-render-current-attempt.json")
-/usr/local/bin/python3 "$EXPLAINER_ROOT/skills/echo-narration/scripts/pronunciation_audit_gate.py" \
+python3 "$EXPLAINER_ROOT/skills/echo-narration/scripts/pronunciation_audit_gate.py" \
   "$RUN_ROOT/audio-work-$RUN_ID"/.anchors-ch*.json
 ```
 

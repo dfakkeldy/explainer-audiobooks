@@ -1815,7 +1815,7 @@ class FictionPublicPackageVerifierTests(unittest.TestCase):
         output = self.root / "real-builder-output"
         subprocess.run(
             [
-                "/usr/local/bin/python3",
+                "python3",
                 str(
                     Path(__file__).resolve().parents[1]
                     / "skill/scripts/build_book.py"
@@ -1862,7 +1862,7 @@ class FictionPublicPackageVerifierTests(unittest.TestCase):
         output = self.root / "inline-builder-output"
         subprocess.run(
             [
-                "/usr/local/bin/python3",
+                "python3",
                 str(
                     Path(__file__).resolve().parents[1]
                     / "skill/scripts/build_book.py"

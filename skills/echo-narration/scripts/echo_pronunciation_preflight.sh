@@ -4,7 +4,7 @@ set -euo pipefail
 
 echo_pronunciation_canonical_lease_root() {
   local account_home
-  account_home=$(/usr/local/bin/python3 - <<'PY'
+  account_home=$(python3 - <<'PY'
 import os
 import pwd
 from pathlib import Path
@@ -121,7 +121,7 @@ echo_pronunciation_resolve_installed_renderer() {
     || return 70
 
   local resolver_command=(
-    /usr/local/bin/python3 "$script_dir/echo_installed_renderer.py"
+    python3 "$script_dir/echo_installed_renderer.py"
   )
   if (( resume )); then
     resolver_command+=(
@@ -334,7 +334,7 @@ echo_pronunciation_attest_renderer() {
   script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
   resolver="$script_dir/echo_installed_renderer.py"
   if ! ECHO_RESOURCE_DIR="$ECHO_RESOURCE_DIR" \
-    /usr/local/bin/python3 "$resolver" attest \
+    python3 "$resolver" attest \
       --source-sha "$ECHO_SOURCE_SHA" \
       --manifest-sha "$ECHO_RENDERER_MANIFEST_SHA256" \
       --renderer-root "$ECHO_RENDERER_ROOT"; then
@@ -416,7 +416,7 @@ echo_pronunciation_seal_block_plan() {
   echo_pronunciation_cleanup_block_plan_scratch "$temporary_plan" "$temporary_resolution"
   output=$(mktemp "${TMPDIR:-/tmp}/echo-block-voice-plan.XXXXXX") || return 70
   local requested_voice=${VOICE:-}
-  if ! /usr/local/bin/python3 "$script_dir/echo_voice_plan.py" \
+  if ! python3 "$script_dir/echo_voice_plan.py" \
     --echo-cli "$CLI" --epub "$EPUB" --voice-plan "$VOICE_PLAN_SOURCE" \
     --canonical-plan "$temporary_plan" --resolution "$temporary_resolution" \
     --format env0 >"$output"; then
@@ -482,7 +482,7 @@ echo_pronunciation_seal_block_plan() {
     }
   fi
   echo_pronunciation_cleanup_block_plan_scratch "$temporary_plan"
-  if ! /usr/local/bin/python3 "$script_dir/echo_voice_plan.py" \
+  if ! python3 "$script_dir/echo_voice_plan.py" \
     --echo-cli "$CLI" --epub "$EPUB" --voice-plan "$VOICE_PLAN_CANONICAL_PATH" \
     --canonical-plan "$VOICE_PLAN_CANONICAL_PATH" \
     --resolution "$VOICE_PLAN_RESOLUTION_PATH" --format env0 >/dev/null; then
@@ -609,13 +609,13 @@ echo_pronunciation_preflight() {
         "$COVER_SELECTION" >&2
       return 66
     fi
-    if ! /usr/local/bin/python3 "$cover_helper" verify \
+    if ! python3 "$cover_helper" verify \
       --selection "$COVER_SELECTION" --cover "$COVER" \
       --m4b-cover "$M4B_COVER" --epub "$EPUB" >/dev/null; then
       printf 'selected cover pair does not match its receipt or EPUB\n' >&2
       return 65
     fi
-  elif ! /usr/local/bin/python3 "$cover_helper" verify-receipt-free-pair \
+  elif ! python3 "$cover_helper" verify-receipt-free-pair \
     --cover "$COVER" --m4b-cover "$M4B_COVER" --epub "$EPUB" >/dev/null; then
     printf 'selected cover pair does not match its receipt or EPUB\n' >&2
     return 65
@@ -624,7 +624,7 @@ echo_pronunciation_preflight() {
   # guess: the check reads this renderer's own lexicon. A resumed run keeps the
   # EPUB its receipts already bind, so only a fresh run is gated.
   if (( ! ${RESUME:-0} )) \
-    && ! /usr/local/bin/python3 "$script_dir/epub_pronunciation.py" check --epub "$EPUB" \
+    && ! python3 "$script_dir/epub_pronunciation.py" check --epub "$EPUB" \
       --lexicon-dir "$ECHO_RESOURCE_DIR" >&2; then
     printf 'EPUB pronunciation check failed; embed IPA with epub_pronunciation.py apply and refreeze: %s\n' \
       "$EPUB" >&2
@@ -669,7 +669,7 @@ echo_pronunciation_preflight() {
     voice_plan_output=$(mktemp "${TMPDIR:-/tmp}/echo-voice-plan.XXXXXX") \
       || return 70
     local voice_plan_command=(
-      /usr/local/bin/python3 "$voice_plan_helper"
+      python3 "$voice_plan_helper"
       --default-voice "$VOICE"
       --format env0
     )
@@ -753,7 +753,7 @@ echo_pronunciation_preflight() {
       return 65
     fi
     if ! printf '%s\n' "$receipt_text" \
-      | /usr/local/bin/python3 "$state_helper" immutable-file \
+      | python3 "$state_helper" immutable-file \
         "$ECHO_RENDER_INPUT_RECEIPT"; then
       printf 'could not create immutable render-input receipt: %s\n' \
         "$ECHO_RENDER_INPUT_RECEIPT" >&2
@@ -867,13 +867,13 @@ echo_pronunciation_attest_inputs() {
       printf 'sealed block voice-plan bytes changed while narration lease was held\n' >&2
       return 65
     fi
-    /usr/local/bin/python3 "$voice_plan_helper" \
+    python3 "$voice_plan_helper" \
       --echo-cli "$CLI" --epub "$EPUB" --voice-plan "$VOICE_PLAN_CANONICAL_PATH" \
       --canonical-plan "$VOICE_PLAN_CANONICAL_PATH" \
       --resolution "$VOICE_PLAN_RESOLUTION_PATH" --format env0 >/dev/null || return 65
   else
     local voice_plan_command=(
-      /usr/local/bin/python3 "$voice_plan_helper"
+      python3 "$voice_plan_helper"
       --default-voice "$VOICE"
     )
     local chapter_voice
@@ -959,12 +959,12 @@ echo_pronunciation_attest_inputs() {
   fi
   local cover_verification_failed=0
   if [[ "$COVER_BINDING_MODE" == paired-receipt ]]; then
-    /usr/local/bin/python3 "$cover_helper" verify \
+    python3 "$cover_helper" verify \
       --selection "$COVER_SELECTION" --cover "$COVER" \
       --m4b-cover "$M4B_COVER" --epub "$EPUB" >/dev/null \
       || cover_verification_failed=1
   else
-    /usr/local/bin/python3 "$cover_helper" verify-receipt-free-pair \
+    python3 "$cover_helper" verify-receipt-free-pair \
       --cover "$COVER" --m4b-cover "$M4B_COVER" --epub "$EPUB" >/dev/null \
       || cover_verification_failed=1
   fi

@@ -615,7 +615,7 @@ if not os.environ.get("FAKE_SKIP_AUDIT"):
             "  if [[ -n ${FAKE_RESOLVE_LOG:-} ]]; then printf 'PLAN=%s\\n' \"$plan\" >>\"$FAKE_RESOLVE_LOG\"; fi\n"
             f"  if [[ -e {shlex.quote(str(self.fake_resolve_lease_probe))} ]]; then\n"
             "    lease_status=0\n"
-            f"    if /usr/local/bin/python3 {shlex.quote(str(LEASE_HELPER))} "
+            f"    if python3 {shlex.quote(str(LEASE_HELPER))} "
             f"--lock-root {shlex.quote(str(self.lease_root))} --resource \"$script_dir\" "
             "-- /usr/bin/true >/dev/null 2>&1; then\n"
             "      lease_status=0\n"
@@ -876,7 +876,7 @@ if not os.environ.get("FAKE_SKIP_AUDIT"):
     @staticmethod
     def block_delivery_evidence_command(paths: dict[str, Path]) -> list[str]:
         return [
-            "/usr/local/bin/python3",
+            "python3",
             str(STATE_HELPER),
             "block-delivery-evidence",
             "--attempt",
@@ -899,7 +899,7 @@ if not os.environ.get("FAKE_SKIP_AUDIT"):
         voice: str | None = None,
     ) -> list[str]:
         command = [
-            "/usr/local/bin/python3",
+            "python3",
             str(STATE_HELPER),
             "verify-delivery",
             *renderer_arguments,
@@ -943,7 +943,7 @@ if not os.environ.get("FAKE_SKIP_AUDIT"):
         payload = json.loads(state.read_text(encoding="utf-8"))
         fields = self.receipt_fields(input_receipt)
         command = [
-            "/usr/local/bin/python3",
+            "python3",
             str(STATE_HELPER),
             "verify-state",
             *self.renderer_state_arguments(
@@ -1715,12 +1715,12 @@ if not os.environ.get("FAKE_SKIP_AUDIT"):
         )
 
         accepted = subprocess.run(
-            ["/usr/local/bin/python3", str(STATE_HELPER), "validate-run-id", current],
+            ["python3", str(STATE_HELPER), "validate-run-id", current],
             capture_output=True,
             text=True,
         )
         rejected = subprocess.run(
-            ["/usr/local/bin/python3", str(STATE_HELPER), "validate-run-id", legacy],
+            ["python3", str(STATE_HELPER), "validate-run-id", legacy],
             capture_output=True,
             text=True,
         )
@@ -2732,7 +2732,7 @@ if not os.environ.get("FAKE_SKIP_AUDIT"):
         self.assertNotIn("--chapter-voice", arguments)
 
         delivery_command = [
-            "/usr/local/bin/python3",
+            "python3",
             str(STATE_HELPER),
             "verify-delivery",
             *self.renderer_state_arguments(
@@ -2817,7 +2817,7 @@ if not os.environ.get("FAKE_SKIP_AUDIT"):
         receipt = research / accepted["successReceiptFileName"]
         input_receipt = research / accepted["inputReceiptFileName"]
         command = [
-            "/usr/local/bin/python3",
+            "python3",
             str(STATE_HELPER),
             "block-delivery-evidence",
             "--attempt",
@@ -2851,7 +2851,7 @@ if not os.environ.get("FAKE_SKIP_AUDIT"):
         reel = research / fields["reel_relative_path"]
         delivered = subprocess.run(
             [
-                "/usr/local/bin/python3",
+                "python3",
                 str(STATE_HELPER),
                 "verify-delivery",
                 "--attempt",
@@ -2882,7 +2882,7 @@ if not os.environ.get("FAKE_SKIP_AUDIT"):
         self.assertEqual(0, delivered.returncode, delivered.stderr)
         audited = subprocess.run(
             [
-                "/usr/local/bin/python3",
+                "python3",
                 str(AUDIT_VALIDATOR),
                 str(artifact_root / "fixture.pronunciation-audit.json"),
                 "--audiobook",
@@ -3629,7 +3629,7 @@ if not os.environ.get("FAKE_SKIP_AUDIT"):
         )
         unleased_record = subprocess.run(
             [
-                "/usr/local/bin/python3",
+                "python3",
                 str(STATE_HELPER),
                 "record-state",
                 *self.renderer_state_arguments(identity),
@@ -3684,7 +3684,7 @@ if not os.environ.get("FAKE_SKIP_AUDIT"):
         partially_leased_command.extend(
             (
                 "--",
-                "/usr/local/bin/python3",
+                "python3",
                 str(STATE_HELPER),
                 "write-success",
                 *self.renderer_state_arguments(identity),
@@ -3740,7 +3740,7 @@ if not os.environ.get("FAKE_SKIP_AUDIT"):
         self.assertFalse(forged_success.exists())
 
         command = [
-            "/usr/local/bin/python3",
+            "python3",
             str(STATE_HELPER),
             "verify-delivery",
             *self.renderer_state_arguments(identity),
@@ -4724,7 +4724,7 @@ if not os.environ.get("FAKE_SKIP_AUDIT"):
         artifact_root = self.run_root / "dist" / accepted["artifactRelativePath"]
 
         state_base = [
-            "/usr/local/bin/python3",
+            "python3",
             str(STATE_HELPER),
             "verify-state",
             "--work",
@@ -4745,7 +4745,7 @@ if not os.environ.get("FAKE_SKIP_AUDIT"):
             str(input_receipt),
         ]
         delivery_base = [
-            "/usr/local/bin/python3",
+            "python3",
             str(STATE_HELPER),
             "verify-delivery",
             "--voice",
@@ -4839,7 +4839,7 @@ if not os.environ.get("FAKE_SKIP_AUDIT"):
         self.assertTrue((first_artifacts / "fixture.m4b").is_file())
         verify = subprocess.run(
             [
-                "/usr/local/bin/python3",
+                "python3",
                 str(STATE_HELPER),
                 "verify-delivery",
                 *self.renderer_state_arguments(
@@ -5187,7 +5187,7 @@ assert pattern.fullmatch(
             )
 
             command = [
-                "/usr/local/bin/python3",
+                "python3",
                 str(STATE_HELPER),
                 "verify-delivery",
                 "--attempt",
@@ -5319,7 +5319,7 @@ class PronunciationAuditValidatorTests(unittest.TestCase):
             environment.update(extra_environment)
         return subprocess.run(
             [
-                "/usr/local/bin/python3",
+                "python3",
                 str(AUDIT_VALIDATOR),
                 str(self.audit),
                 *arguments,
@@ -5509,7 +5509,7 @@ class PronunciationAuditValidatorTests(unittest.TestCase):
 
         result = subprocess.run(
             [
-                "/usr/local/bin/python3",
+                "python3",
                 str(AUDIT_VALIDATOR),
                 str(self.audit),
                 *self.schema_7_arguments(),
@@ -6058,7 +6058,7 @@ class PronunciationAuditValidatorTests(unittest.TestCase):
         if payload.get("schemaVersion") != 2 or "audiobookSHA256" not in payload:
             self.skipTest("real Echo artifact predates bound media hashes")
         result = subprocess.run(
-            ["/usr/local/bin/python3", str(AUDIT_VALIDATOR), str(artifact)],
+            ["python3", str(AUDIT_VALIDATOR), str(artifact)],
             capture_output=True,
             text=True,
         )
