@@ -30,7 +30,8 @@ build, a preview clip, or an EPUB alone is not a finished book.
 
 ## Interpreter
 
-Run every script with `python3`. The cover scripts need Pillow installed for it.
+Run every script with `python3`. `build_book.py` and the cover scripts need
+Pillow installed for it.
 
 ## Intake
 
