@@ -646,7 +646,7 @@ if not os.environ.get("FAKE_SKIP_AUDIT"):
             "elif [[ ${1:-} == narrate ]]; then\n"
             "  shift\n"
             "  if [[ -n ${FAKE_NARRATE_LOG:-} ]]; then\n"
-            '    printf \'BEGIN=%s\\n\' "$BASHPID" >>"$FAKE_NARRATE_LOG"\n'
+            '    printf \'BEGIN=%s\\n\' "$$" >>"$FAKE_NARRATE_LOG"\n'
             '    printf \'ARG=%s\\n\' "$@" >>"$FAKE_NARRATE_LOG"\n'
             '    printf \'ENV=RUN_ID=%s INPUT_RECEIPT=%s STATE_RECEIPT=%s ARTIFACT_ROOT=%s VOICE=%s\\n\' '
             '"${RUN_ID-<unset>}" "${ECHO_RENDER_INPUT_RECEIPT-<unset>}" '

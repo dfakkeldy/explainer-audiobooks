@@ -149,7 +149,7 @@ if [[ -z "$INTERNAL_MODE" ]]; then
   if [[ -n "$MAX_CHAPTERS" ]]; then
     lease_command+=(--max-chapters "$MAX_CHAPTERS")
   fi
-  for chapter_voice in "${CHAPTER_VOICES[@]}"; do
+  for chapter_voice in ${CHAPTER_VOICES[@]+"${CHAPTER_VOICES[@]}"}; do
     lease_command+=(--chapter-voice "$chapter_voice")
   done
   if [[ -n "$VOICE_PLAN_SOURCE" ]]; then
@@ -222,7 +222,7 @@ if [[ "$INTERNAL_MODE" == preflight ]]; then
     if [[ -n "$MAX_CHAPTERS" ]]; then
       lease_command+=(--max-chapters "$MAX_CHAPTERS")
     fi
-    for chapter_voice in "${CHAPTER_VOICES[@]}"; do
+    for chapter_voice in ${CHAPTER_VOICES[@]+"${CHAPTER_VOICES[@]}"}; do
       lease_command+=(--chapter-voice "$chapter_voice")
     done
     if [[ -n "$VOICE_PLAN_SOURCE" ]]; then
@@ -321,7 +321,7 @@ fi
 LOCAL_HOST=$(/bin/hostname)
 OWNER_CREATED=0
 OWNER_TOKEN=
-OWNER_PID=$BASHPID
+OWNER_PID=$$
 NARRATE_PID=
 LOCK_CLASSIFICATION=
 STAGE_CREATED=0
@@ -707,7 +707,7 @@ if [[ ${VOICE_PLAN_MODE:-chapter} == block ]]; then
     --voice-plan-resolution "$VOICE_PLAN_RESOLUTION_PATH"
   )
 fi
-for chapter_voice in "${CHAPTER_VOICES[@]}"; do
+for chapter_voice in ${CHAPTER_VOICES[@]+"${CHAPTER_VOICES[@]}"}; do
   state_command+=(--chapter-voice "$chapter_voice")
 done
 
@@ -766,7 +766,7 @@ narrate_command+=(
 if [[ ${VOICE_PLAN_MODE:-chapter} == block ]]; then
   narrate_command+=(--voice-plan "$VOICE_PLAN_CANONICAL_PATH")
 else
-  for chapter_voice in "${CHAPTER_VOICES[@]}"; do
+  for chapter_voice in ${CHAPTER_VOICES[@]+"${CHAPTER_VOICES[@]}"}; do
     narrate_command+=(--chapter-voice "$chapter_voice")
   done
 fi
@@ -965,7 +965,7 @@ if [[ ${VOICE_PLAN_MODE:-chapter} == block ]]; then
     --voice-plan-resolution "$VOICE_PLAN_RESOLUTION_PATH"
   )
 fi
-for chapter_voice in "${CHAPTER_VOICES[@]}"; do
+for chapter_voice in ${CHAPTER_VOICES[@]+"${CHAPTER_VOICES[@]}"}; do
   success_command+=(--chapter-voice "$chapter_voice")
 done
 python3 "$SCRIPT_DIR/echo_pronunciation_state.py" \
