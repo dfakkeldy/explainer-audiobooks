@@ -454,17 +454,19 @@ class EchoNarrationContractTests(unittest.TestCase):
             )
 
     def test_operating_commands_use_the_required_python_interpreter(self) -> None:
+        for text in (self.narrate_wrapper, self.narrating):
+            self.assertNotIn("/usr/local/bin/python3", text)
         validator = (
-            '/usr/local/bin/python3 "$SCRIPT_DIR/validate_pronunciation_audit.py"'
+            'python3 "$SCRIPT_DIR/validate_pronunciation_audit.py"'
         )
         self.assertEqual(2, self.narrate_wrapper.count(validator))
         self.assertIn(
-            '/usr/local/bin/python3 "$EXPLAINER_ROOT/skills/echo-narration/'
+            'python3 "$EXPLAINER_ROOT/skills/echo-narration/'
             'scripts/validate_pronunciation_audit.py"',
             self.narrating,
         )
         self.assertIn(
-            '/usr/local/bin/python3 "$STATE_HELPER" \\\n  verify-delivery',
+            'python3 "$STATE_HELPER" \\\n  verify-delivery',
             self.narrating,
         )
         self.assertNotIn(
